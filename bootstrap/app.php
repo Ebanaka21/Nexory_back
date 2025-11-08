@@ -3,6 +3,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Support\Facades\Route;
+use App\Http\Middleware\ClientToken;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -12,7 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // по необходимости добавь middleware‑группы
+        $middleware->alias([
+    'jwt' => \App\Http\Middleware\JwtMiddleware::class,
+    'client.token' => ClientToken::class,
+]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         // exception настройка

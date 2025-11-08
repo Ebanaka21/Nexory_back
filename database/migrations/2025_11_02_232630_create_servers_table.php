@@ -11,13 +11,13 @@ return new class extends Migration
      */
 public function up(): void
 {
-    Schema::create('server_user', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('server_id')->constrained('servers')->cascadeOnDelete();
-        $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-        $table->foreignId('role_id')->constrained('roles')->cascadeOnDelete();
-        $table->timestamps();
-    });
+   Schema::create('server_users', function (Blueprint $table) {
+       $table->id();
+       $table->foreignId('server_id')->constrained('servers')->cascadeOnDelete();
+       $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+       $table->foreignId('role_id')->constrained('roles')->cascadeOnDelete();
+       $table->timestamps();
+   });
 }
 
     /**
